@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Scholarships</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="center-screen">
+    <div class="card login-card">
+      <h1 class="app-title">My Scholarships</h1>
+      <p class="subtitle">Track your scholarships, deadlines, and requirements in one place.</p>
+      <button id="google-signin" class="btn btn-google">
+        <span class="icon">G</span>
+        <span>Sign in with Google</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app-shell" class="hidden">
+    <!-- Top Navigation -->
+    <header class="top-nav">
+      <div class="nav-left">
+        <span class="nav-app-title">My Scholarships</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-link active" data-view="add-view">
+          <span class="nav-icon">➕</span>
+          <span>Add Scholarship</span>
+        </button>
+        <button class="nav-link" data-view="list-view">
+          <span class="nav-icon">📊</span>
+          <span>Scholarship List</span>
+        </button>
+        <button class="nav-link" data-view="calendar-view">
+          <span class="nav-icon">📅</span>
+          <span>Calendar</span>
+        </button>
+        <button id="logout-btn" class="nav-link">
+          <span class="nav-icon">🚪</span>
+          <span>Log Out</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Add Scholarship View -->
+      <section id="add-view" class="view active-view">
+        <div class="card">
+          <h2>Add Scholarship</h2>
+          <form id="scholarship-form" class="form-grid">
+            <div class="form-group">
+              <label for="name">Scholarship Name</label>
+              <input type="text" id="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="deadline">Deadline</label>
+              <input type="date" id="deadline" required />
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Amount</label>
+              <input type="text" id="amount" />
+            </div>
+
+            <div class="form-group">
+              <label for="teacherRec">Teacher Recommendation Required?</label>
+              <select id="teacherRec">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="essayRequired">Essay Required?</label>
+              <select id="essayRequired">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="website">Website Link</label>
+              <input type="url" id="website" placeholder="https://..." />
+            </div>
+
+            <div class="form-actions full-width">
+              <button type="submit" class="btn btn-primary">Save Scholarship</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Scholarship List View -->
+      <section id="list-view" class="view">
+        <div class="card">
+          <h2>Scholarship List</h2>
+          <div class="table-wrapper">
+            <table id="scholarship-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Deadline</th>
+                  <th>Amount</th>
+                  <th>Teacher Rec</th>
+                  <th>Essay</th>
+                  <th>Website</th>
+                  <th>Edit</th>
+                  <th>Delete</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calendar View -->
+      <section id="calendar-view" class="view">
+        <div class="card">
+          <div class="calendar-header">
+            <button id="prev-month" class="icon-btn">◀</button>
+            <h2 id="calendar-title">Month Year</h2>
+            <button id="next-month" class="icon-btn">▶</button>
+          </div>
+          <div class="calendar-grid" id="calendar-grid">
+            <!-- Calendar cells injected by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <!-- Your App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
